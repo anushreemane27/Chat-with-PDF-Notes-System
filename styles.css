@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f4f6f9;
+  color: #1f2937;
+}
+
+/* Top Bar */
+.topbar {
+  background: #111827;
+  color: #fff;
+  padding: 14px 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Layout */
+.app {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  height: calc(100vh - 110px);
+}
+
+.panel {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e5e7eb;
+}
+
+.panel-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* PDF Panel */
+.pdf-panel iframe {
+  flex: 1;
+  border: none;
+  width: 100%;
+}
+
+.upload-btn {
+  background: #2563eb;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.status {
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Chat */
+.chat-box {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.msg {
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.msg.user {
+  text-align: right;
+  font-weight: 500;
+}
+
+.msg.bot {
+  background: #f1f5f9;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.msg.thinking {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.sources {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.source {
+  margin-top: 4px;
+}
+
+/* Input */
+.chat-input {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+.chat-input button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.clear-btn {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Footer */
+.footer {
+  height: 40px;
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+  padding-top: 10px;
+}

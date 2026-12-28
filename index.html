@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart PDF Q&A System</title>
+    <style>
+        :root {
+            --bg-color: linear-gradient(135deg, #667eea, #764ba2);
+            --text-color: white;
+            --card-bg: white;
+            --card-text: black;
+            --input-bg: white;
+            --input-text: black;
+        }
+        body.dark {
+            --bg-color: #1e1e1e;
+            --text-color: white;
+            --card-bg: #2c2c2c;
+            --card-text: white;
+            --input-bg: #444;
+            --input-text: white;
+        }
+        body { margin:0; font-family: Arial, sans-serif; background: var(--bg-color); color: var(--text-color); transition: all 0.3s; }
+        .container { width:80%; max-width:1000px; margin:auto; padding:30px; text-align:center; }
+        h1 { font-size:36px; margin-bottom:10px; }
+        .card { background: var(--card-bg); color: var(--card-text); padding:30px; border-radius:15px; box-shadow:0px 10px 25px rgba(0,0,0,0.3); margin-top:30px; }
+        input[type="file"], input[type="text"], select { width:90%; padding:12px; margin:15px 0; border-radius:8px; border:1px solid #ccc; background: var(--input-bg); color: var(--input-text); }
+        button { padding:12px 25px; margin:5px; border:none; border-radius:8px; background:#667eea; color:white; font-size:16px; cursor:pointer; transition:0.3s; }
+        button:hover { background:#764ba2; }
+        .answer-box, .summary-box, .chat-history { margin-top:20px; padding:15px; background: var(--input-bg); color: var(--input-text); border-radius:10px; max-height:300px; overflow-y:auto; text-align:left; }
+        iframe.pdf-preview { width:100%; height:400px; margin-top:20px; border:1px solid #ccc; border-radius:10px; }
+        .chat-entry { margin-bottom:15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📄 Smart PDF Q&A System</h1>
+    <p>Welcome, {{ username }}! Upload PDFs, ask questions & manage your documents.</p>
+
+    <div class="card">
+        <!-- Upload PDF -->
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="pdf_file"><br>
+            <button type="submit">📂 Upload PDF</button>
+        </form>
+
+        <!-- Select PDF -->
+        {% if uploaded_files %}
+        <form method="POST">
+            <select name="selected_file" onchange="this.form.submit()">
+                {% for f in uploaded_files %}
+                <option value="{{ f }}" {% if f == selected_file %}selected{% endif %}>{{ f }}</option>
+                {% endfor %}
+            </select>
+        </form>
+
+        <!-- PDF Preview -->
+        <iframe class="pdf-preview" src="{{ url_for('uploaded_file', filename=selected_file) }}"></iframe>
+        {% endif %}
+
+        <!-- Question & Summary & Download -->
+        <form method="POST">
+            <input type="text" name="question" placeholder="Type your question here..."><br>
+            <button type="submit">❓ Get Answer</button>
+            <button type="submit" name="summary_btn">📝 PDF Summary</button>
+            <button type="submit" name="download_btn">💾 Download Answer</button>
+        </form>
+
+        <!-- Answer -->
+        {% if answer %}
+        <div class="answer-box">
+            <h3>Answer:</h3>
+            <p>{{ answer|safe }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Summary -->
+        {% if summary %}
+        <div class="summary-box">
+            <h3>PDF Summary:</h3>
+            <p>{{ summary|safe }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Chat History -->
+        {% if chat_history %}
+        <div class="chat-history">
+            <h4>Chat History:</h4>
+            {% for chat in chat_history %}
+                <div class="chat-entry">📄 <b>{{ chat.pdf }}</b><br>Q: {{ chat.question }}<br>A: {{ chat.answer|safe }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Dark mode toggle & logout -->
+        <button onclick="document.body.classList.toggle('dark')">🌙 Toggle Dark/Light</button>
+        <a href="{{ url_for('logout') }}"><button>🔓 Logout</button></a>
+    </div>
+</div>
+</body>
+</html>
+
+
